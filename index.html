@@ -1,62 +1,1977 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="cyberpunk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hello World - MIT License</title>
+    <title>HELLO WORLD // MIT Enterprise Edition v4.0.0-PROD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg-base: #0b0f19;
+            --bg-card: rgba(17, 24, 39, 0.75);
+            --bg-card-hover: rgba(30, 41, 59, 0.85);
+            --border-color: rgba(56, 189, 248, 0.2);
+            --border-glow: rgba(56, 189, 248, 0.6);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-primary: #38bdf8;
+            --accent-secondary: #818cf8;
+            --accent-tertiary: #f43f5e;
+            --accent-success: #10b981;
+            --accent-warn: #f59e0b;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-mono: 'Fira Code', monospace;
+            --shadow-glow: 0 0 25px rgba(56, 189, 248, 0.25);
+            --transition-speed: 0.25s;
+        }
+
+        /* Matrix Theme */
+        [data-theme="matrix"] {
+            --bg-base: #050805;
+            --bg-card: rgba(5, 20, 10, 0.8);
+            --bg-card-hover: rgba(10, 35, 15, 0.9);
+            --border-color: rgba(0, 255, 102, 0.25);
+            --border-glow: rgba(0, 255, 102, 0.7);
+            --text-primary: #e6ffe6;
+            --text-secondary: #80c080;
+            --text-muted: #407040;
+            --accent-primary: #00ff66;
+            --accent-secondary: #008f11;
+            --accent-tertiary: #20ff80;
+            --accent-success: #00ff66;
+            --shadow-glow: 0 0 25px rgba(0, 255, 102, 0.25);
+        }
+
+        /* Midnight Enterprise Theme */
+        [data-theme="midnight"] {
+            --bg-base: #090d16;
+            --bg-card: rgba(15, 23, 42, 0.8);
+            --bg-card-hover: rgba(30, 41, 59, 0.9);
+            --border-color: rgba(99, 102, 241, 0.25);
+            --border-glow: rgba(99, 102, 241, 0.7);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --accent-primary: #6366f1;
+            --accent-secondary: #a855f7;
+            --accent-tertiary: #ec4899;
+            --shadow-glow: 0 0 25px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Solarized Gold Theme */
+        [data-theme="solarized"] {
+            --bg-base: #002b36;
+            --bg-card: rgba(7, 54, 66, 0.85);
+            --bg-card-hover: rgba(0, 43, 54, 0.95);
+            --border-color: rgba(181, 137, 0, 0.3);
+            --border-glow: rgba(181, 137, 0, 0.8);
+            --text-primary: #fdf6e3;
+            --text-secondary: #93a1a1;
+            --accent-primary: #b58900;
+            --accent-secondary: #2aa198;
+            --accent-tertiary: #cb4b16;
+            --shadow-glow: 0 0 25px rgba(181, 137, 0, 0.3);
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            font-family: var(--font-sans);
+            background-color: var(--bg-base);
+            color: var(--text-primary);
             min-height: 100vh;
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            color: #f8fafc;
-            text-align: center;
+            overflow-x: hidden;
+            line-height: 1.6;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        /* BACKGROUND CANVAS */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* MAIN WRAPPER */
+        .app-wrapper {
+            position: relative;
+            z-index: 10;
+            max-width: 1380px;
+            margin: 0 auto;
             padding: 20px;
         }
-        .container {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            padding: 40px 60px;
-            border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+
+        /* NAVIGATION HEADER */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-glow);
+            flex-wrap: wrap;
+            gap: 15px;
         }
-        h1 {
-            font-size: 3rem;
-            margin-bottom: 12px;
-            background: linear-gradient(90deg, #38bdf8, #818cf8);
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--accent-success);
+            box-shadow: 0 0 12px var(--accent-success);
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.85); }
+        }
+
+        .logo-title {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: -0.5px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        p {
-            font-size: 1.1rem;
-            color: #94a3b8;
+
+        .logo-version {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-primary);
+            border: 1px solid var(--border-color);
         }
-        .badge {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 6px 14px;
-            background: rgba(56, 189, 248, 0.15);
-            color: #38bdf8;
-            border-radius: 9999px;
-            font-size: 0.875rem;
+
+        .telemetry-bar {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            flex-wrap: wrap;
+        }
+
+        .telemetry-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .telemetry-item span.val {
+            color: var(--accent-primary);
             font-weight: 600;
+        }
+
+        .controls-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        select, button {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: rgba(0, 0, 0, 0.35);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        select:hover, button:hover {
+            border-color: var(--accent-primary);
+            background: rgba(56, 189, 248, 0.15);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.25);
+            transform: translateY(-1px);
+        }
+
+        button.btn-primary {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: #fff;
+            border: none;
+            box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
+        }
+
+        button.btn-primary:hover {
+            opacity: 0.95;
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.5);
+        }
+
+        /* HERO SECTION */
+        .hero-section {
+            text-align: center;
+            padding: 50px 30px;
+            background: var(--bg-card);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            margin-bottom: 35px;
+            box-shadow: var(--shadow-glow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-primary);
+            border: 1px solid var(--border-color);
+            margin-bottom: 18px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4.8rem);
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #fff 0%, var(--accent-primary) 50%, var(--accent-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--text-secondary);
+            max-width: 750px;
+            margin: 0 auto 30px auto;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* SECTION TITLES */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .section-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-header h2 span.mono {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+            background: rgba(56, 189, 248, 0.1);
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        /* GRID LAYOUTS */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 35px;
+        }
+
+        @media (max-width: 992px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ENTERPRISE PIPELINE SIMULATOR */
+        .pipeline-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow-glow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pipeline-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .pipeline-step {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 0.75rem;
+            font-family: var(--font-mono);
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .pipeline-step.active {
+            background: rgba(56, 189, 248, 0.15);
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+            color: #fff;
+            transform: scale(1.03);
+        }
+
+        .pipeline-step.completed {
+            border-color: var(--accent-success);
+            color: var(--accent-success);
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            transition: width 0.3s ease;
+        }
+
+        .terminal-box {
+            background: #06090e;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 16px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: #a7f3d0;
+            height: 280px;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .log-line {
+            display: flex;
+            gap: 10px;
+            line-height: 1.4;
+            animation: fade-in 0.2s ease;
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; transform: translateX(-4px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .log-time { color: #64748b; }
+        .log-tag-info { color: var(--accent-primary); font-weight: 600; }
+        .log-tag-quantum { color: #a855f7; font-weight: 600; }
+        .log-tag-security { color: #f43f5e; font-weight: 600; }
+        .log-tag-success { color: var(--accent-success); font-weight: 700; }
+
+        /* LANGUAGE MATRIX TABS & CARDS */
+        .tabs-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent-primary);
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fade-in 0.3s ease;
+        }
+
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 18px;
+        }
+
+        .matrix-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 18px;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .matrix-card:hover {
+            border-color: var(--border-glow);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-glow);
+            background: var(--bg-card-hover);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .lang-name {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lang-category {
+            font-size: 0.7rem;
+            font-family: var(--font-mono);
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .greeting-preview {
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+            background: rgba(0, 0, 0, 0.35);
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .card-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.75rem;
+            border-radius: 6px;
+        }
+
+        /* ARCHITECTURE PATTERN EXPLORER */
+        .pattern-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 35px;
+        }
+
+        .pattern-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .pattern-card:hover {
+            border-color: var(--accent-secondary);
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+        }
+
+        .pattern-card h3 {
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+            color: var(--accent-primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pattern-card p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        /* INTEGRATED HACKER TERMINAL (CLI) */
+        .hacker-terminal-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: var(--shadow-glow);
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+
+        .terminal-header {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .terminal-header .title {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+            font-weight: 700;
+        }
+
+        .window-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background: #f87171; }
+        .dot-yellow { background: #facc15; }
+        .dot-green { background: #4ade80; }
+
+        .cli-body {
+            background: #05070c;
+            padding: 20px;
+            height: 340px;
+            overflow-y: auto;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: #f8fafc;
+        }
+
+        .cli-line {
+            margin-bottom: 8px;
+            word-break: break-all;
+        }
+
+        .cli-prompt {
+            color: var(--accent-primary);
+            font-weight: 700;
+        }
+
+        .cli-output {
+            color: var(--text-secondary);
+            margin-top: 4px;
+            white-space: pre-wrap;
+        }
+
+        .cli-input-wrapper {
+            display: flex;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            background: #06090e;
+            padding: 8px 16px;
+        }
+
+        .cli-input-prompt {
+            font-family: var(--font-mono);
+            color: var(--accent-primary);
+            font-weight: 700;
+            margin-right: 10px;
+            user-select: none;
+        }
+
+        #cli-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        /* MODAL / DIALOG */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: fade-in 0.25s ease;
+        }
+
+        .modal-card {
+            background: var(--bg-base);
+            border: 1px solid var(--border-glow);
+            border-radius: 16px;
+            max-width: 650px;
+            width: 100%;
+            padding: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            position: relative;
+        }
+
+        .modal-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--accent-primary);
+        }
+
+        .modal-card pre {
+            background: #030712;
+            padding: 16px;
+            border-radius: 10px;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: #e2e8f0;
+            overflow-x: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 16px;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 20px;
+        }
+
+        footer a {
+            color: var(--accent-primary);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* QUICK TOAST NOTIFICATION */
+        #toast-container {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--accent-primary);
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-family: var(--font-mono);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slide-in 0.3s ease;
+        }
+
+        @keyframes slide-in {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* SCROLLBAR CUSTOMIZATION */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(56, 189, 248, 0.3);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-primary);
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Hello, World! 👋</h1>
-        <p>Proyek sederhana Hello World dalam HTML & Python dengan Lisensi MIT.</p>
-        <span class="badge">MIT License</span>
+
+    <!-- INTERACTIVE BACKGROUND CANVAS -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- TOAST NOTIFICATIONS -->
+    <div id="toast-container"></div>
+
+    <!-- CODE VIEW / MODAL -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-card">
+            <h3 id="modal-title">Code View</h3>
+            <pre><code id="modal-code"></code></pre>
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                <button onclick="copyModalCode()" id="modal-copy-btn">📋 Copy Code</button>
+                <button onclick="closeModal()">Close</button>
+            </div>
+        </div>
     </div>
+
+    <!-- MAIN APP WRAPPER -->
+    <div class="app-wrapper">
+
+        <!-- HEADER / NAVBAR -->
+        <header>
+            <div class="logo-area">
+                <div class="status-dot"></div>
+                <div class="logo-title">HELLO_WORLD // ENTERPRISE_CORE</div>
+                <span class="logo-version">v4.0.0-PROD</span>
+            </div>
+
+            <div class="telemetry-bar">
+                <div class="telemetry-item">
+                    <span>FPS:</span> <span class="val" id="stat-fps">60</span>
+                </div>
+                <div class="telemetry-item">
+                    <span>CPU LOAD:</span> <span class="val" id="stat-cpu">14.2%</span>
+                </div>
+                <div class="telemetry-item">
+                    <span>ENTROPY:</span> <span class="val" id="stat-entropy">99.8%</span>
+                </div>
+                <div class="telemetry-item">
+                    <span>PODS:</span> <span class="val" id="stat-pods">3/3</span>
+                </div>
+            </div>
+
+            <div class="controls-bar">
+                <select id="theme-selector" onchange="changeTheme(this.value)" title="Pilih Tema Warna">
+                    <option value="cyberpunk">🌌 Cyberpunk Neon</option>
+                    <option value="matrix">🟩 Cyber Matrix</option>
+                    <option value="midnight">🌃 Midnight Enterprise</option>
+                    <option value="solarized">☀️ Solarized Gold</option>
+                </select>
+
+                <select id="canvas-mode-selector" onchange="changeCanvasMode(this.value)" title="Pilih Efek Canvas">
+                    <option value="particles">⚛️ Network Particles</option>
+                    <option value="matrix">💻 Matrix Rain</option>
+                    <option value="wave">🌊 Cyber Wireframe</option>
+                </select>
+
+                <button onclick="toggleAudio()" id="btn-audio" title="Aktifkan/Nonaktifkan Suara Web Audio API">
+                    🔊 SFX: ON
+                </button>
+            </div>
+        </header>
+
+        <!-- HERO SECTION -->
+        <section class="hero-section">
+            <div class="hero-badge">MIT License // Gang-of-Four Architecture // Zero-Trust Ready</div>
+            <h1 class="hero-title">HELLO, WORLD! 👋</h1>
+            <p class="hero-subtitle">
+                Proyek Hello World berlisensi MIT yang direkayasa dengan arsitektur Enterprise Cloud-Native, 
+                simulasi pipeline mikrolayanan terdistribusi, dukungan multilingual dengan sintesis suara, dan terminal CLI terintegrasi.
+            </p>
+            <div class="hero-actions">
+                <button class="btn-primary" onclick="triggerEnterprisePipeline()">🚀 Trigger Enterprise Pipeline</button>
+                <button onclick="morphParticlesToText()">✨ Morph Canvas to Text</button>
+                <button onclick="focusCLI()">💻 Buka Hacker Terminal</button>
+                <button onclick="speakText('Hello, World! Welcome to MIT Enterprise Edition.')">🔊 Speak Greeting</button>
+            </div>
+        </section>
+
+        <!-- SECTION 1: ENTERPRISE PIPELINE SIMULATOR -->
+        <div class="section-header">
+            <h2>⚛️ Enterprise Microservice Hello World Pipeline <span class="mono">ASYNC_ORCHESTRATOR</span></h2>
+            <div style="display: flex; gap: 8px;">
+                <button class="btn-sm" onclick="triggerEnterprisePipeline()">▶ Run Pipeline</button>
+                <button class="btn-sm" onclick="clearLogs()">🧹 Clear Logs</button>
+                <button class="btn-sm" onclick="downloadLogs()">💾 Export .LOG</button>
+            </div>
+        </div>
+
+        <div class="pipeline-card" style="margin-bottom: 35px;">
+            <div class="progress-container">
+                <div class="progress-bar" id="pipeline-progress"></div>
+            </div>
+
+            <div class="pipeline-steps" id="pipeline-steps">
+                <div class="pipeline-step" id="step-1">1. ENTROPY_HARVEST</div>
+                <div class="pipeline-step" id="step-2">2. ANYCAST_BGP</div>
+                <div class="pipeline-step" id="step-3">3. K8S_POD_SCALE</div>
+                <div class="pipeline-step" id="step-4">4. ZKP_VERIFY</div>
+                <div class="pipeline-step" id="step-5">5. KAFKA_STREAM</div>
+                <div class="pipeline-step" id="step-6">6. AI_INTENT_PARSE</div>
+                <div class="pipeline-step" id="step-7">7. GOF_FACTORY</div>
+                <div class="pipeline-step" id="step-8">8. GLASSMORPHIC_RENDER</div>
+                <div class="pipeline-step" id="step-9">9. SUCCESS_OUTPUT</div>
+            </div>
+
+            <div class="terminal-box" id="log-terminal">
+                <div class="log-line">
+                    <span class="log-time">[SYSTEM]</span>
+                    <span class="log-tag-info">Hello World MIT Enterprise Orchestrator initialized. Ready for execution.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: MULTILINGUAL & POLYGLOT MATRIX -->
+        <div class="section-header">
+            <h2>🌐 Universal Greeting Matrix <span class="mono">POLYGLOT & LOCALE ENGINE</span></h2>
+            <div class="tabs-nav">
+                <button class="tab-btn active" onclick="switchTab('tab-prog', this)">💻 Programming Languages (16)</button>
+                <button class="tab-btn" onclick="switchTab('tab-human', this)">🗣️ Human Languages & Dialects (14)</button>
+            </div>
+        </div>
+
+        <!-- PROGRAMMING LANGUAGES TAB -->
+        <div id="tab-prog" class="tab-content active" style="margin-bottom: 40px;">
+            <div class="matrix-grid" id="prog-grid">
+                <!-- Dynamically populated by JS -->
+            </div>
+        </div>
+
+        <!-- HUMAN LANGUAGES TAB -->
+        <div id="tab-human" class="tab-content" style="margin-bottom: 40px;">
+            <div class="matrix-grid" id="human-grid">
+                <!-- Dynamically populated by JS -->
+            </div>
+        </div>
+
+        <!-- SECTION 3: ARCHITECTURE & DESIGN PATTERNS EXPLORER -->
+        <div class="section-header">
+            <h2>🏗️ Software Architecture Patterns <span class="mono">GANG-OF-FOUR GOF_PATTERNS</span></h2>
+            <span style="font-size: 0.85rem; color: var(--text-secondary);">Klik pola untuk melihat implementasi arsitektur</span>
+        </div>
+
+        <div class="pattern-grid">
+            <div class="pattern-card" onclick="showPatternModal('Abstract Factory Pattern', 'Class AbstractGreetingProviderFactory mendefinisikan interface pembuatan objek ucapan multi-bahasa tanpa mengikat kode pada kelas konkrit.', 'class AbstractGreetingFactory:\n    @abstractmethod\n    def create_greeting(lang_code: str) -> GreetingProvider:\n        pass')">
+                <h3>🧩 Abstract Factory</h3>
+                <p>Membuat keluarga objek ucapan multi-bahasa dan format presentasi secara independen.</p>
+            </div>
+
+            <div class="pattern-card" onclick="showPatternModal('Singleton Pattern', 'EnterpriseGreetingEngine berjalan secara mutlak dalam satu instance terpusat di seluruh subsistem aplikasi.', 'class EnterpriseGreetingEngine:\n    _instance = None\n    def __new__(cls):\n        if not cls._instance:\n            cls._instance = super().__new__(cls)\n        return cls._instance')">
+                <h3>👑 Singleton</h3>
+                <p>Menjamin hanya ada 1 instance engine pengatur pipeline dan telemetry di memori.</p>
+            </div>
+
+            <div class="pattern-card" onclick="showPatternModal('Observer Pattern', 'TelemetrySubject mengirimkan event streaming log ke para observer (ConsoleLogger, WebHook, Metrics) secara real-time.', 'class TelemetrySubject:\n    def notify(self, event: str, metadata: dict):\n        for obs in self._observers:\n            obs.on_event(event, metadata)')">
+                <h3>📡 Observer</h3>
+                <p>Mengabarkan status eksekusi pipeline kepada monitor analitik secara *real-time*.</p>
+            </div>
+
+            <div class="pattern-card" onclick="showPatternModal('Decorator Pattern', 'GreetingDecorator membungkus string Hello World dengan timestamp ISO-8601, SHA-256 integrity digest, dan ASCII Box.', 'class TimestampDecorator(GreetingDecorator):\n    def render(self) -> str:\n        return f\"[UTC {now()}] -> {self._wrapped.render()}\"')">
+                <h3>🎁 Decorator</h3>
+                <p>Menambahkan metadata kriptografi, timestamp, dan enkapsulasi tanpa merubah core string.</p>
+            </div>
+
+            <div class="pattern-card" onclick="showPatternModal('Strategy Pattern', 'Memilih algoritma pemrosesan sapaan (EnglishStrategy, IndonesianStrategy, SundaneseStrategy, CyberpunkStrategy) saat runtime.', 'class IndonesianGreetingStrategy(GreetingStrategy):\n    def get_greeting(self) -> str:\n        return \"Halo, Dunia!\"')">
+                <h3>⚡ Strategy</h3>
+                <p>Peralihan algoritma lokalisasi dan format ucapan secara *runtime* tanpa kondisional rumit.</p>
+            </div>
+
+            <div class="pattern-card" onclick="showPatternModal('Command Pattern', 'Setiap perintah pada Interactive CLI Terminal dibungkus sebagai objek Command yang mendukung riwayat eksekusi.', 'class ExecutePipelineCommand(Command):\n    def execute(self):\n        engine.run_pipeline()')">
+                <h3>🎮 Command</h3>
+                <p>Mengenkapsulasi aksi pengguna pada terminal CLI sebagai objek komando independen.</p>
+            </div>
+        </div>
+
+        <!-- SECTION 4: INTEGRATED HACKER COMMAND-LINE TERMINAL -->
+        <div class="section-header">
+            <h2>💻 Integrated CLI Hacker Terminal <span class="mono">WASM_SHELL_SIMULATOR</span></h2>
+            <span style="font-size: 0.85rem; color: var(--text-secondary);">Ketik <strong>help</strong> untuk daftar perintah</span>
+        </div>
+
+        <div class="hacker-terminal-section">
+            <div class="terminal-header">
+                <div class="window-dots">
+                    <div class="dot dot-red"></div>
+                    <div class="dot dot-yellow"></div>
+                    <div class="dot dot-green"></div>
+                </div>
+                <div class="title">user@hello-world-mit: ~/enterprise-cli (bash)</div>
+                <div style="font-size: 0.75rem; color: var(--text-secondary);">VT100 Emulation</div>
+            </div>
+
+            <div class="cli-body" id="cli-output">
+                <div class="cli-line">
+                    <span class="cli-output">Selamat datang di <strong>Hello World MIT Enterprise CLI</strong>!</span>
+                </div>
+                <div class="cli-line">
+                    <span class="cli-output">Ketik <span style="color: var(--accent-primary);">help</span> untuk melihat daftar perintah yang tersedia.</span>
+                </div>
+            </div>
+
+            <div class="cli-input-wrapper">
+                <span class="cli-input-prompt">enterprise-cli ~ $</span>
+                <input type="text" id="cli-input" placeholder="Ketik perintah di sini... (coba: 'hello --lang id' atau 'pipeline')" autocomplete="off" spellcheck="false" />
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>
+                &copy; 2026 <strong>hello-world-mit Contributors</strong>. Released under the 
+                <a href="LICENSE" target="_blank">MIT License</a>.
+            </p>
+            <p style="margin-top: 6px;">
+                Designed for high-availability, fault-tolerant universal greetings. Built with pure HTML5, CSS3, & ES6.
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- MAIN JAVASCRIPT CODE -->
+    <script>
+        /* ====================================================================
+         * 1. WEB AUDIO API SYNTHESIS SOUND ENGINE
+         * ==================================================================== */
+        let audioCtx = null;
+        let sfxEnabled = true;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+        }
+
+        function playSound(type = 'blip') {
+            if (!sfxEnabled) return;
+            initAudio();
+            if (!audioCtx) return;
+
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'blip') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(800, now);
+                osc.frequency.exponentialRampToValueAtTime(1200, now + 0.08);
+                gain.gain.setValueAtTime(0.08, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                osc.start(now);
+                osc.stop(now + 0.08);
+            } else if (type === 'click') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(450, now);
+                osc.frequency.exponentialRampToValueAtTime(200, now + 0.06);
+                gain.gain.setValueAtTime(0.1, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+                osc.start(now);
+                osc.stop(now + 0.06);
+            } else if (type === 'success') {
+                // Chord progression
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                notes.forEach((freq, idx) => {
+                    const o = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    o.connect(g);
+                    g.connect(audioCtx.destination);
+                    o.type = 'sine';
+                    o.frequency.setValueAtTime(freq, now + idx * 0.07);
+                    g.gain.setValueAtTime(0.06, now + idx * 0.07);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.3);
+                    o.start(now + idx * 0.07);
+                    o.stop(now + idx * 0.07 + 0.3);
+                });
+            } else if (type === 'error') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, now);
+                osc.frequency.exponentialRampToValueAtTime(110, now + 0.2);
+                gain.gain.setValueAtTime(0.1, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+                osc.start(now);
+                osc.stop(now + 0.2);
+            }
+        }
+
+        function toggleAudio() {
+            sfxEnabled = !sfxEnabled;
+            const btn = document.getElementById('btn-audio');
+            if (sfxEnabled) {
+                btn.innerHTML = '🔊 SFX: ON';
+                playSound('blip');
+                showToast('Suara Web Audio API diaktifkan', 'info');
+            } else {
+                btn.innerHTML = '🔇 SFX: OFF';
+                showToast('Suara dinonaktifkan', 'warn');
+            }
+        }
+
+        /* ====================================================================
+         * 2. THEME AND UI STATE MANAGEMENT
+         * ==================================================================== */
+        function changeTheme(themeName) {
+            document.documentElement.setAttribute('data-theme', themeName);
+            playSound('click');
+            showToast(`Tema diganti menjadi: ${themeName.toUpperCase()}`, 'info');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            
+            const icon = type === 'success' ? '✅' : (type === 'warn' ? '⚠️' : 'ℹ️');
+            toast.innerHTML = `<span>${icon}</span> <span>${message}</span>`;
+            
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.4s ease';
+                setTimeout(() => toast.remove(), 400);
+            }, 3500);
+        }
+
+        function switchTab(tabId, btnElem) {
+            playSound('click');
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            btnElem.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        /* ====================================================================
+         * 3. DATA: PROGRAMMING LANGUAGES & HUMAN LANGUAGES
+         * ==================================================================== */
+        const programmingLanguages = [
+            {
+                name: "Python 3",
+                category: "Scripting / Enterprise",
+                code: 'print("Hello, World!")',
+                snippet: '# Python 3 Reference\nimport sys\n\ndef main():\n    sys.stdout.write("Hello, World!\\n")\n\nif __name__ == "__main__":\n    main()',
+                output: "Hello, World!"
+            },
+            {
+                name: "Rust",
+                category: "Systems / Memory Safe",
+                code: 'fn main() { println!("Hello, World!"); }',
+                snippet: '// Rust Reference Implementation\nfn main() {\n    println!("Hello, World!");\n}',
+                output: "Hello, World!"
+            },
+            {
+                name: "C++20",
+                category: "High Performance",
+                code: '#include <iostream>\nint main() { std::cout << "Hello, World!\\n"; }',
+                snippet: '#include <iostream>\n\nint main() {\n    std::cout << "Hello, World!" << std::endl;\n    return 0;\n}',
+                output: "Hello, World!"
+            },
+            {
+                name: "Go (Golang)",
+                category: "Cloud Native",
+                code: 'package main\nimport "fmt"\nfn main() { fmt.Println("Hello, World!") }',
+                snippet: 'package main\n\nimport "fmt"\n\nfunc main() {\n    fmt.Println("Hello, World!")\n}',
+                output: "Hello, World!"
+            },
+            {
+                name: "JavaScript (ES6)",
+                category: "Web & Node.js",
+                code: 'console.log("Hello, World!");',
+                snippet: '// ES6 Module Greeting\nconst sayHello = () => {\n    console.log("Hello, World!");\n};\nsayHello();',
+                output: "Hello, World!"
+            },
+            {
+                name: "Java 21",
+                category: "Enterprise OOP",
+                code: 'public class Main { public static void main(String[] a) { System.out.println("Hello, World!"); } }',
+                snippet: 'public class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello, World!");\n    }\n}',
+                output: "Hello, World!"
+            },
+            {
+                name: "TypeScript",
+                category: "Typed JavaScript",
+                code: 'const greeting: string = "Hello, World!";\nconsole.log(greeting);',
+                snippet: 'interface GreetingProvider {\n    message: string;\n}\n\nconst provider: GreetingProvider = { message: "Hello, World!" };\nconsole.log(provider.message);',
+                output: "Hello, World!"
+            },
+            {
+                name: "C# 12",
+                category: ".NET Enterprise",
+                code: 'Console.WriteLine("Hello, World!");',
+                snippet: 'using System;\n\nnamespace HelloWorldApp {\n    class Program {\n        static void Main() {\n            Console.WriteLine("Hello, World!");\n        }\n    }\n}',
+                output: "Hello, World!"
+            },
+            {
+                name: "Assembly (x86-64 Linux)",
+                category: "Low Level Hardware",
+                code: 'mov rax, 1\nmov rdi, 1\nmov rsi, msg\nmov rdx, 13\nsyscall',
+                snippet: 'section .data\n    msg db "Hello, World!", 0xA\n    len equ $ - msg\n\nsection .text\n    global _start\n_start:\n    mov rax, 1      ; sys_write\n    mov rdi, 1      ; stdout\n    mov rsi, msg    ; string address\n    mov rdx, len    ; string length\n    syscall\n    mov rax, 60     ; sys_exit\n    xor rdi, rdi\n    syscall',
+                output: "Hello, World!"
+            },
+            {
+                name: "Brainfuck",
+                category: "Esoteric",
+                code: '++++++++[>++++[>++>+++>+++>+<<<<-]>+>+>->>+[<]<-]>>.>---.+++++++..+++.>>.<-.<.+++.------.--------.>>+.>++.',
+                snippet: '++++++++[>++++[>++>+++>+++>+<<<<-]>+>+>->>+[<]<-]>>.>---.+++++++..+++.>>.<-.<.+++.------.--------.>>+.>++.',
+                output: "Hello, World!"
+            },
+            {
+                name: "Haskell",
+                category: "Pure Functional",
+                code: 'main = putStrLn "Hello, World!"',
+                snippet: 'module Main where\n\nmain :: IO ()\nmain = putStrLn "Hello, World!"',
+                output: "Hello, World!"
+            },
+            {
+                name: "SQL",
+                category: "Database Query",
+                code: "SELECT 'Hello, World!' AS greeting;",
+                snippet: "-- ANSI SQL Greeting\nSELECT 'Hello, World!' AS greeting\nFROM DUAL;",
+                output: "greeting\n-----------------\nHello, World!"
+            },
+            {
+                name: "COBOL",
+                category: "Legacy Mainframe",
+                code: "DISPLAY 'Hello, World!'.",
+                snippet: '       IDENTIFICATION DIVISION.\n       PROGRAM-ID. HELLO-WORLD.\n       PROCEDURE DIVISION.\n           DISPLAY "Hello, World!".\n           STOP RUN.',
+                output: "Hello, World!"
+            },
+            {
+                name: "PHP 8",
+                category: "Server-side Web",
+                code: '<?php echo "Hello, World!"; ?>',
+                snippet: '<?php\n// PHP 8 Enterprise Script\ndeclare(strict_types=1);\n\necho "Hello, World!\\n";\n?>',
+                output: "Hello, World!"
+            },
+            {
+                name: "Ruby",
+                category: "Dynamic Object",
+                code: 'puts "Hello, World!"',
+                snippet: '# Ruby Reference Implementation\nclass Greeter\n  def self.greet\n    puts "Hello, World!"\n  end\nend\n\nGreeter.greet',
+                output: "Hello, World!"
+            },
+            {
+                name: "Swift",
+                category: "Apple Systems",
+                code: 'print("Hello, World!")',
+                snippet: '// Swift 5 Reference\nimport Foundation\n\nprint("Hello, World!")',
+                output: "Hello, World!"
+            }
+        ];
+
+        const humanLanguages = [
+            {
+                name: "Bahasa Indonesia",
+                category: "Indonesia (Nasional)",
+                greeting: "Halo, Dunia! 👋",
+                pronunciation: "Ha-lo, Du-ni-a!",
+                speechLang: "id-ID",
+                notes: "Sapaan standar nasional di seluruh Nusantara."
+            },
+            {
+                name: "Basa Sunda",
+                category: "Jawa Barat (Regional)",
+                greeting: "Sampurasun, Dunia! 🙏",
+                pronunciation: "Sam-pu-ra-sun, Du-ni-a!",
+                speechLang: "id-ID",
+                notes: "Sampurasun adalah ucapan salam khas Sunda penuh rasa hormat."
+            },
+            {
+                name: "Basa Jawa",
+                category: "Jawa (Regional)",
+                greeting: "Sugeng Rawuh, Jagad! 🌾",
+                pronunciation: "Su-geng Ra-wuh, Ja-gad!",
+                speechLang: "id-ID",
+                notes: "Ucapan sopan berbahasa Jawa krama untuk menyambut dunia."
+            },
+            {
+                name: "English (US Standard)",
+                category: "Global Lingua Franca",
+                greeting: "Hello, World! 🌍",
+                pronunciation: "He-llo, World!",
+                speechLang: "en-US",
+                notes: "The foundational greeting of computer science since Brian Kernighan (1972)."
+            },
+            {
+                name: "Japanese (日本語)",
+                category: "East Asia",
+                greeting: "こんにちは、世界！ 🇯🇵",
+                pronunciation: "Konnichiwa, Sekai!",
+                speechLang: "ja-JP",
+                notes: "Salam universal dalam aksara Hiragana & Kanji."
+            },
+            {
+                name: "Arabic (العربية)",
+                category: "Middle East / North Africa",
+                greeting: "مرحبا بالعالم! 🌙",
+                pronunciation: "Marhaban bil-'Aalam!",
+                speechLang: "ar-SA",
+                notes: "Ucapan selamat datang yang ramah di dunia Arab."
+            },
+            {
+                name: "Russian (Русский)",
+                category: "Cyrillic Script",
+                greeting: "Привет, мир! 🇷🇺",
+                pronunciation: "Privet, mir!",
+                speechLang: "ru-RU",
+                notes: "Sapaan informal bersahabat dalam aksara Sirilik."
+            },
+            {
+                name: "Hindi (हिन्दी)",
+                category: "South Asia",
+                greeting: "नमस्ते, दुनिया! 🇮🇳",
+                pronunciation: "Namaste, Duniya!",
+                speechLang: "hi-IN",
+                notes: "Namaste menandakan rasa hormat spiritual dan persahabatan."
+            },
+            {
+                name: "Mandarin (中文)",
+                category: "East Asia",
+                greeting: "你好，世界！ 🇨🇳",
+                pronunciation: "Nǐ hǎo, shìjiè!",
+                speechLang: "zh-CN",
+                notes: "Sapaan resmi terbanyak digunakan di dunia."
+            },
+            {
+                name: "German (Deutsch)",
+                category: "Central Europe",
+                greeting: "Hallo, Welt! 🇩🇪",
+                pronunciation: "Hal-lo, Velt!",
+                speechLang: "de-DE",
+                notes: "Sapaan standar dalam bahasa Jerman."
+            },
+            {
+                name: "French (Français)",
+                category: "Romance Language",
+                greeting: "Bonjour, le monde ! 🇫🇷",
+                pronunciation: "Bon-zhoor, luh mond!",
+                speechLang: "fr-FR",
+                notes: "Ucapan salam elegan dari Eropa Barat."
+            },
+            {
+                name: "Korean (한국어)",
+                category: "East Asia",
+                greeting: "안녕하세요, 세계! 🇰🇷",
+                pronunciation: "An-nyeong-ha-se-yo, Se-gye!",
+                speechLang: "ko-KR",
+                notes: "Salam hormat dan harapan kesejahteraan dalam aksara Hangul."
+            },
+            {
+                name: "Spanish (Español)",
+                category: "Romance Language",
+                greeting: "¡Hola, Mundo! 🇪🇸",
+                pronunciation: "O-la, Mun-do!",
+                speechLang: "es-ES",
+                notes: "Sapaan bersemangat dengan tanda seru khas Spanyol."
+            },
+            {
+                name: "Cyberpunk Binary",
+                category: "Machine Language",
+                greeting: "01001000 01000101 01001100 01001100 01001111 // W.O.R.L.D",
+                pronunciation: "Zero One Zero Zero One Zero... World!",
+                speechLang: "en-US",
+                notes: "Representasi ASCII biner untuk mesin masa depan."
+            }
+        ];
+
+        /* ====================================================================
+         * 4. RENDER MATRIX CARDS
+         * ==================================================================== */
+        function renderMatrixCards() {
+            // Programming languages
+            const progGrid = document.getElementById('prog-grid');
+            progGrid.innerHTML = programmingLanguages.map((lang, idx) => `
+                <div class="matrix-card">
+                    <div class="card-top">
+                        <span class="lang-name">⚡ ${lang.name}</span>
+                        <span class="lang-category">${lang.category}</span>
+                    </div>
+                    <div class="greeting-preview">${escapeHtml(lang.code)}</div>
+                    <div class="card-actions">
+                        <button class="btn-sm" onclick="showCodeModal(${idx})">🔍 Lihat Kode</button>
+                        <button class="btn-sm" onclick="runInCLI('${lang.name}', '${escapeHtml(lang.output)}')">▶ Run CLI</button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Human languages
+            const humanGrid = document.getElementById('human-grid');
+            humanGrid.innerHTML = humanLanguages.map((lang) => `
+                <div class="matrix-card">
+                    <div class="card-top">
+                        <span class="lang-name">${lang.name}</span>
+                        <span class="lang-category">${lang.category}</span>
+                    </div>
+                    <div class="greeting-preview" style="font-size: 1.15rem; color: #fff;">${lang.greeting}</div>
+                    <div style="font-size: 0.8rem; color: var(--text-secondary);">
+                        <strong>Pelafalan:</strong> <em>${lang.pronunciation}</em><br>
+                        <span>${lang.notes}</span>
+                    </div>
+                    <div class="card-actions" style="margin-top: 10px;">
+                        <button class="btn-sm" onclick="speakText('${lang.greeting.replace(/[^\w\s\u0400-\u04FF\u0600-\u06FF\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/g, '')}', '${lang.speechLang}')">🔊 Dengarkan Suara</button>
+                        <button class="btn-sm" onclick="runInCLI('${lang.name}', '${lang.greeting}')">📋 Tampilkan di CLI</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        /* ====================================================================
+         * 5. MODAL MANAGEMENT
+         * ==================================================================== */
+        let currentModalSnippet = '';
+
+        function showCodeModal(idx) {
+            const lang = programmingLanguages[idx];
+            document.getElementById('modal-title').innerText = `${lang.name} - Implementation Code`;
+            document.getElementById('modal-code').innerText = lang.snippet;
+            currentModalSnippet = lang.snippet;
+            document.getElementById('modal').classList.add('active');
+            playSound('click');
+        }
+
+        function showPatternModal(title, description, snippet) {
+            document.getElementById('modal-title').innerText = `Architecture: ${title}`;
+            document.getElementById('modal-code').innerText = `${description}\n\n// Contoh Kode Implementasi Python:\n${snippet}`;
+            currentModalSnippet = snippet;
+            document.getElementById('modal').classList.add('active');
+            playSound('click');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+            playSound('click');
+        }
+
+        function copyModalCode() {
+            navigator.clipboard.writeText(currentModalSnippet).then(() => {
+                playSound('success');
+                showToast('Kode berhasil disalin ke Clipboard!', 'success');
+            });
+        }
+
+        /* ====================================================================
+         * 6. WEB SPEECH API (TEXT-TO-SPEECH)
+         * ==================================================================== */
+        function speakText(text, langCode = 'en-US') {
+            if (!('speechSynthesis' in window)) {
+                showToast('Browser Anda tidak mendukung Web Speech Synthesis API.', 'warn');
+                return;
+            }
+            playSound('click');
+            window.speechSynthesis.cancel(); // cancel previous
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = langCode;
+            utterance.rate = 0.95;
+            utterance.pitch = 1.0;
+
+            utterance.onstart = () => showToast(`🗣️ Mengucapkan salam (${langCode})...`, 'info');
+            utterance.onerror = () => showToast(`Gagal memutar suara TTS untuk (${langCode})`, 'warn');
+            
+            window.speechSynthesis.speak(utterance);
+        }
+
+        /* ====================================================================
+         * 7. ENTERPRISE PIPELINE ORCHESTRATOR SIMULATION
+         * ==================================================================== */
+        let isPipelineRunning = false;
+
+        const pipelineStepsData = [
+            { stepId: 'step-1', tag: 'QUANTUM_ENTROPY', msg: 'Harvesting quantum randomness seed from vacuum fluctuations... VERIFIED' },
+            { stepId: 'step-2', tag: 'ANYCAST_BGP', msg: 'Routing anycast traffic to nearest global node hello-world.mit.edu...' },
+            { stepId: 'step-3', tag: 'K8S_POD_SCALE', msg: 'Scaling deployment "hello-world-engine-prod" to 3 active pod replicas...' },
+            { stepId: 'step-4', tag: 'ZKP_VERIFY', msg: 'Validating Zero-Knowledge Proof cryptographic token (MIT-LICENSE-VERIFIED)...' },
+            { stepId: 'step-5', tag: 'KAFKA_STREAM', msg: 'Hydrating event-driven consumer group "greeting-consumer-v4"...' },
+            { stepId: 'step-6', tag: 'AI_INTENT_PARSE', msg: 'AI Semantic Intent Parsing -> target="WORLD", sentiment="FRIENDLY"...' },
+            { stepId: 'step-7', tag: 'GOF_FACTORY', msg: 'AbstractFactory instantiated: ConcreteHelloWorldSingletonProvider(id=0x7F9B)...' },
+            { stepId: 'step-8', tag: 'GLASSMORPHIC_RENDER', msg: 'Applying UTF-8 normalizer & glassmorphic shader effects...' },
+            { stepId: 'step-9', tag: 'SUCCESS_OUTPUT', msg: 'SUCCESS: Enterprise Greeting Rendered: "Hello, World! 👋"' }
+        ];
+
+        function triggerEnterprisePipeline() {
+            if (isPipelineRunning) {
+                showToast('Pipeline sedang berjalan, harap tunggu...', 'warn');
+                return;
+            }
+            isPipelineRunning = true;
+            playSound('click');
+            showToast('🚀 Enterprise Pipeline Orchestrator dimulai...', 'info');
+
+            // Reset step UI
+            for (let i = 1; i <= 9; i++) {
+                const el = document.getElementById(`step-${i}`);
+                el.classList.remove('active', 'completed');
+            }
+            document.getElementById('pipeline-progress').style.width = '0%';
+
+            addLog('SYSTEM', 'INFO', '===========================================================');
+            addLog('SYSTEM', 'INFO', 'STARTING ENTERPRISE HELLO WORLD PIPELINE EXECUTION (v4.0)');
+
+            let idx = 0;
+            const interval = setInterval(() => {
+                if (idx > 0) {
+                    const prevEl = document.getElementById(pipelineStepsData[idx - 1].stepId);
+                    prevEl.classList.remove('active');
+                    prevEl.classList.add('completed');
+                }
+
+                if (idx < pipelineStepsData.length) {
+                    const currentStep = pipelineStepsData[idx];
+                    const el = document.getElementById(currentStep.stepId);
+                    el.classList.add('active');
+
+                    const pct = Math.round(((idx + 1) / 9) * 100);
+                    document.getElementById('pipeline-progress').style.width = `${pct}%`;
+
+                    let levelTag = 'INFO';
+                    if (currentStep.tag.includes('QUANTUM')) levelTag = 'QUANTUM';
+                    else if (currentStep.tag.includes('ZKP') || currentStep.tag.includes('KAFKA')) levelTag = 'SECURITY';
+                    else if (currentStep.tag.includes('SUCCESS')) levelTag = 'SUCCESS';
+
+                    addLog(currentStep.tag, levelTag, currentStep.msg);
+                    playSound('blip');
+                    idx++;
+                } else {
+                    clearInterval(interval);
+                    const lastEl = document.getElementById('step-9');
+                    lastEl.classList.remove('active');
+                    lastEl.classList.add('completed');
+
+                    playSound('success');
+                    showToast('✅ Enterprise Pipeline Selesai: "Hello, World! 👋"', 'success');
+                    isPipelineRunning = false;
+                }
+            }, 380);
+        }
+
+        function addLog(source, level, message) {
+            const terminal = document.getElementById('log-terminal');
+            const timeStr = new Date().toTimeString().split(' ')[0] + '.' + String(new Date().getMilliseconds()).padStart(3, '0');
+            
+            let tagClass = 'log-tag-info';
+            if (level === 'QUANTUM') tagClass = 'log-tag-quantum';
+            if (level === 'SECURITY') tagClass = 'log-tag-security';
+            if (level === 'SUCCESS') tagClass = 'log-tag-success';
+
+            const line = document.createElement('div');
+            line.className = 'log-line';
+            line.innerHTML = `
+                <span class="log-time">[${timeStr}]</span>
+                <span class="${tagClass}">[${source}] ${message}</span>
+            `;
+            terminal.appendChild(line);
+            terminal.scrollTop = terminal.scrollHeight;
+        }
+
+        function clearLogs() {
+            playSound('click');
+            const terminal = document.getElementById('log-terminal');
+            terminal.innerHTML = `
+                <div class="log-line">
+                    <span class="log-time">[SYSTEM]</span>
+                    <span class="log-tag-info">Logs cleared. Ready for new execution.</span>
+                </div>
+            `;
+            showToast('Terminal log dibersihkan', 'info');
+        }
+
+        function downloadLogs() {
+            playSound('click');
+            const terminal = document.getElementById('log-terminal');
+            let logText = "=========================================================\n";
+            logText += " HELLO WORLD MIT ENTERPRISE EDITION - EXECUTION LOGS\n";
+            logText += " Exported at: " + new Date().toISOString() + "\n";
+            logText += "=========================================================\n\n";
+
+            terminal.querySelectorAll('.log-line').forEach(line => {
+                logText += line.innerText + "\n";
+            });
+
+            const blob = new Blob([logText], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `hello-world-enterprise-${Date.now()}.log`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('File log berhasil diunduh', 'success');
+        }
+
+        /* ====================================================================
+         * 8. INTEGRATED HACKER TERMINAL (CLI SHELL)
+         * ==================================================================== */
+        const cliHistory = [];
+        let cliHistoryIndex = -1;
+
+        const cliInput = document.getElementById('cli-input');
+        const cliOutput = document.getElementById('cli-output');
+
+        function focusCLI() {
+            cliInput.focus();
+            cliInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            playSound('click');
+        }
+
+        function runInCLI(langName, outputText) {
+            printToCLI(`hello --lang "${langName}"`, `[SYSTEM OUTPUT: ${langName}]\n--> ${outputText}`);
+            focusCLI();
+        }
+
+        function printToCLI(cmd, output) {
+            const div = document.createElement('div');
+            div.className = 'cli-line';
+            div.innerHTML = `
+                <div><span class="cli-prompt">enterprise-cli ~ $</span> ${escapeHtml(cmd)}</div>
+                <div class="cli-output">${escapeHtml(output)}</div>
+            `;
+            cliOutput.appendChild(div);
+            cliOutput.scrollTop = cliOutput.scrollHeight;
+        }
+
+        cliInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const commandText = cliInput.value.trim();
+                if (!commandText) return;
+
+                cliHistory.push(commandText);
+                cliHistoryIndex = cliHistory.length;
+                cliInput.value = '';
+
+                handleCLICommand(commandText);
+            } else if (e.key === 'ArrowUp') {
+                if (cliHistoryIndex > 0) {
+                    cliHistoryIndex--;
+                    cliInput.value = cliHistory[cliHistoryIndex];
+                }
+                e.preventDefault();
+            } else if (e.key === 'ArrowDown') {
+                if (cliHistoryIndex < cliHistory.length - 1) {
+                    cliHistoryIndex++;
+                    cliInput.value = cliHistory[cliHistoryIndex];
+                } else {
+                    cliHistoryIndex = cliHistory.length;
+                    cliInput.value = '';
+                }
+                e.preventDefault();
+            }
+        });
+
+        function handleCLICommand(cmdStr) {
+            playSound('blip');
+            const args = cmdStr.split(' ');
+            const mainCommand = args[0].toLowerCase();
+
+            if (mainCommand === 'help') {
+                const helpText = `Daftar perintah CLI Hello World:
+  hello [lang]      : Tampilkan sapaan Hello World (contoh: 'hello id', 'hello sunda', 'hello rust')
+  pipeline          : Jalankan Enterprise Hello World Pipeline Simulator
+  theme <name>      : Ganti tema (cyberpunk, matrix, midnight, solarized)
+  matrix [on/off]   : Aktifkan/nonaktifkan mode efek Matrix Rain di canvas background
+  sysinfo / neofetch: Tampilkan ASCII logo dan statistik browser enterprise
+  chaos / explode   : Pemicu ledakan partikel di layar canvas
+  clear             : Bersihkan layar terminal CLI
+  credits           : Kontributor dan lisensi MIT`;
+                printToCLI(cmdStr, helpText);
+            } else if (mainCommand === 'clear') {
+                cliOutput.innerHTML = '';
+            } else if (mainCommand === 'hello') {
+                const langArg = args[1] ? args.slice(1).join(' ').toLowerCase() : 'en';
+                let found = null;
+                // Search human or prog langs
+                [...humanLanguages, ...programmingLanguages].forEach(item => {
+                    if (item.name.toLowerCase().includes(langArg) || (item.category && item.category.toLowerCase().includes(langArg))) {
+                        found = item;
+                    }
+                });
+
+                if (found) {
+                    const output = found.greeting || found.output || found.code;
+                    printToCLI(cmdStr, `[Found: ${found.name}]\n--> ${output}`);
+                } else {
+                    printToCLI(cmdStr, "Hello, World! (Ketik 'help' untuk daftar bahasa yang didukung)");
+                }
+            } else if (mainCommand === 'pipeline') {
+                printToCLI(cmdStr, "Memulai eksekusi Enterprise Pipeline Orchestrator...");
+                triggerEnterprisePipeline();
+            } else if (mainCommand === 'theme') {
+                const targetTheme = args[1] || 'cyberpunk';
+                const validThemes = ['cyberpunk', 'matrix', 'midnight', 'solarized'];
+                if (validThemes.includes(targetTheme.toLowerCase())) {
+                    changeTheme(targetTheme.toLowerCase());
+                    document.getElementById('theme-selector').value = targetTheme.toLowerCase();
+                    printToCLI(cmdStr, `Tema berhasil diganti menjadi ${targetTheme}`);
+                } else {
+                    printToCLI(cmdStr, `Tema tidak valid. Pilihan: ${validThemes.join(', ')}`);
+                }
+            } else if (mainCommand === 'matrix') {
+                changeCanvasMode('matrix');
+                document.getElementById('canvas-mode-selector').value = 'matrix';
+                printToCLI(cmdStr, "Mode Canvas Matrix Rain DIAKTIFKAN!");
+            } else if (mainCommand === 'chaos' || mainCommand === 'explode') {
+                explodeCanvasParticles();
+                printToCLI(cmdStr, "💥 LEDAKAN PARTIKEL DIPICU PADA KANVAS UTAMA!");
+            } else if (mainCommand === 'sysinfo' || mainCommand === 'neofetch') {
+                const asciiLogo = `
+   __  ___      ____          _       __           __    __    
+  / / / /___   / / /____     | |     / /____  _____/ /___/ /    
+ / /_/ / __ \\ / / // __ \\    | | /| / // __ \\/ ___/ // __  /     
+/ __  / /_/ // / // /_/ /    | |/ |/ // /_/ / /  / // /_/ /      
+/_/ /_/\\____//_/_/ \\____/     |__/|__/ \\____/_/  /_/ \\__,_/       
+                MIT ENTERPRISE EDITION v4.0.0-PROD
+                -----------------------------------
+  OS/Platform : ${navigator.platform || 'Cloud Virtual Machine'}
+  User-Agent  : ${navigator.userAgent.substring(0, 50)}...
+  Language    : ${navigator.language || 'id-ID'}
+  Architecture: Gang-of-Four (GoF) / Zero-Trust Microservices
+  License     : MIT Open Source License`;
+                printToCLI(cmdStr, asciiLogo);
+            } else if (mainCommand === 'credits') {
+                printToCLI(cmdStr, "Hello World MIT Enterprise Edition v4.0.0-PROD\nDikembangkan oleh hello-world-mit Contributors. Berlisensi di bawah MIT License.");
+            } else {
+                printToCLI(cmdStr, `Perintah '${cmdStr}' tidak dikenal. Ketik 'help' untuk daftar perintah.`);
+            }
+        }
+
+        /* ====================================================================
+         * 9. BACKGROUND CANVAS ENGINE (3 MODES + TEXT MORPH)
+         * ==================================================================== */
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let currentCanvasMode = 'particles';
+        let particles = [];
+        let matrixColumns = [];
+        let animId = null;
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initCanvasMode();
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+
+        function changeCanvasMode(mode) {
+            currentCanvasMode = mode;
+            playSound('click');
+            initCanvasMode();
+        }
+
+        class Particle {
+            constructor(x, y, isTarget = false) {
+                this.x = x || Math.random() * width;
+                this.y = y || Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 1.5;
+                this.vy = (Math.random() - 0.5) * 1.5;
+                this.radius = isTarget ? 3 : Math.random() * 2 + 1;
+                this.color = isTarget ? '#38bdf8' : 'rgba(56, 189, 248, 0.6)';
+                this.targetX = null;
+                this.targetY = null;
+            }
+
+            update() {
+                if (this.targetX !== null && this.targetY !== null) {
+                    // Smoothly morph to target
+                    this.x += (this.targetX - this.x) * 0.08;
+                    this.y += (this.targetY - this.y) * 0.08;
+                    if (Math.abs(this.x - this.targetX) < 0.5 && Math.abs(this.y - this.targetY) < 0.5) {
+                        this.x = this.targetX;
+                        this.y = this.targetY;
+                    }
+                } else {
+                    this.x += this.vx;
+                    this.y += this.vy;
+
+                    if (this.x < 0 || this.x > width) this.vx *= -1;
+                    if (this.y < 0 || this.y > height) this.vy *= -1;
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+
+        function initCanvasMode() {
+            if (animId) cancelAnimationFrame(animId);
+            particles = [];
+            
+            if (currentCanvasMode === 'particles') {
+                const count = Math.min(110, Math.floor((width * height) / 12000));
+                for (let i = 0; i < count; i++) {
+                    particles.push(new Particle());
+                }
+            } else if (currentCanvasMode === 'matrix') {
+                const fontSize = 16;
+                const cols = Math.floor(width / fontSize);
+                matrixColumns = new Array(cols).fill(1);
+            }
+            animateCanvas();
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, width, height);
+
+            if (currentCanvasMode === 'particles') {
+                // Network lines
+                for (let i = 0; i < particles.length; i++) {
+                    particles[i].update();
+                    particles[i].draw();
+
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+
+                        if (dist < 110) {
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = `rgba(56, 189, 248, ${0.15 * (1 - dist / 110)})`;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    }
+                }
+            } else if (currentCanvasMode === 'matrix') {
+                ctx.fillStyle = 'rgba(5, 8, 5, 0.15)';
+                ctx.fillRect(0, 0, width, height);
+
+                ctx.fillStyle = '#00ff66';
+                ctx.font = '16px monospace';
+
+                const chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZHELLO_WORLD_MIT";
+                for (let i = 0; i < matrixColumns.length; i++) {
+                    const char = chars[Math.floor(Math.random() * chars.length)];
+                    const x = i * 16;
+                    const y = matrixColumns[i] * 16;
+
+                    ctx.fillText(char, x, y);
+
+                    if (y > height && Math.random() > 0.975) {
+                        matrixColumns[i] = 0;
+                    }
+                    matrixColumns[i]++;
+                }
+            } else if (currentCanvasMode === 'wave') {
+                // Retro 3D perspective wireframe horizon
+                ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+                ctx.lineWidth = 1.5;
+
+                const horizonY = height * 0.45;
+                const lines = 18;
+                const time = Date.now() * 0.002;
+
+                // Horizontal moving lines
+                for (let i = 1; i <= lines; i++) {
+                    const offset = (i + (time % 1)) / lines;
+                    const y = horizonY + Math.pow(offset, 2.2) * (height - horizonY);
+                    ctx.beginPath();
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(width, y);
+                    ctx.stroke();
+                }
+
+                // Perspective vertical rays
+                const centerX = width / 2;
+                for (let x = -width; x <= width * 2; x += 100) {
+                    ctx.beginPath();
+                    ctx.moveTo(centerX, horizonY);
+                    ctx.lineTo(x, height);
+                    ctx.stroke();
+                }
+            }
+
+            animId = requestAnimationFrame(animateCanvas);
+        }
+
+        function morphParticlesToText() {
+            if (currentCanvasMode !== 'particles') {
+                changeCanvasMode('particles');
+                document.getElementById('canvas-mode-selector').value = 'particles';
+            }
+            playSound('success');
+            showToast('✨ Membentuk teks partikel "HELLO WORLD"...', 'success');
+
+            // Generate target coordinates by sampling text from an offscreen canvas
+            const offCanvas = document.createElement('canvas');
+            offCanvas.width = 700;
+            offCanvas.height = 150;
+            const offCtx = offCanvas.getContext('2d');
+            
+            offCtx.fillStyle = '#fff';
+            offCtx.font = 'bold 85px sans-serif';
+            offCtx.textAlign = 'center';
+            offCtx.textBaseline = 'middle';
+            offCtx.fillText('HELLO WORLD', 350, 75);
+
+            const imgData = offCtx.getImageData(0, 0, 700, 150).data;
+            const targetCoords = [];
+            const offsetX = (width - 700) / 2;
+            const offsetY = height * 0.22;
+
+            for (let y = 0; y < 150; y += 12) {
+                for (let x = 0; x < 700; x += 12) {
+                    const alpha = imgData[(y * 700 + x) * 4 + 3];
+                    if (alpha > 128) {
+                        targetCoords.push({ x: x + offsetX, y: y + offsetY });
+                    }
+                }
+            }
+
+            // Ensure we have enough particles
+            while (particles.length < targetCoords.length) {
+                particles.push(new Particle());
+            }
+
+            // Assign target coordinates
+            targetCoords.forEach((coord, idx) => {
+                particles[idx].targetX = coord.x;
+                particles[idx].targetY = coord.y;
+                particles[idx].color = '#38bdf8';
+                particles[idx].radius = 3;
+            });
+
+            // Release targets after 6 seconds
+            setTimeout(() => {
+                particles.forEach(p => {
+                    p.targetX = null;
+                    p.targetY = null;
+                    p.vx = (Math.random() - 0.5) * 1.5;
+                    p.vy = (Math.random() - 0.5) * 1.5;
+                });
+                showToast('Partikel dilepaskan kembali ke orbit bebas', 'info');
+            }, 6000);
+        }
+
+        function explodeCanvasParticles() {
+            playSound('error');
+            if (currentCanvasMode !== 'particles') {
+                changeCanvasMode('particles');
+            }
+            const centerX = width / 2;
+            const centerY = height / 2;
+            particles.forEach(p => {
+                p.targetX = null;
+                p.targetY = null;
+                const angle = Math.atan2(p.y - centerY, p.x - centerX);
+                const force = Math.random() * 15 + 10;
+                p.vx = Math.cos(angle) * force;
+                p.vy = Math.sin(angle) * force;
+            });
+        }
+
+        /* ====================================================================
+         * 10. SIMULATED LIVE TELEMETRY & INIT
+         * ==================================================================== */
+        function initTelemetryTicker() {
+            setInterval(() => {
+                const fps = Math.floor(58 + Math.random() * 4);
+                const cpu = (12 + Math.random() * 8).toFixed(1);
+                const entropy = (99.5 + Math.random() * 0.5).toFixed(2);
+                
+                document.getElementById('stat-fps').innerText = fps;
+                document.getElementById('stat-cpu').innerText = `${cpu}%`;
+                document.getElementById('stat-entropy').innerText = `${entropy}%`;
+            }, 2000);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMatrixCards();
+            resizeCanvas();
+            initTelemetryTicker();
+        });
+    </script>
 </body>
 </html>
