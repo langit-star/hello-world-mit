@@ -8,6 +8,10 @@
 ![Python](https://img.shields.io/badge/Python-script-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![MIT](https://img.shields.io/badge/Lisensi-MIT-39A878?style=for-the-badge)
 
+### Sedikit gerakan, sapaan lebih hidup ✨
+
+![Animasi Hello World bergerak](assets/hello-world-animation.gif)
+
 </div>
 
 ---
@@ -20,8 +24,9 @@ Repositori ini berisi dua versi program **Hello World**: halaman web sederhana d
 
 | Berkas | Kegunaan |
 | --- | --- |
-| [`index.html`](index.html) | Halaman web Hello World dengan tampilan modern dan responsif. |
+| [`index.html`](index.html) | Halaman web Hello World dengan tampilan modern, responsif, dan animasi lembut. |
 | [`hello.py`](hello.py) | Script Python yang mencetak `Hello, World!` ke terminal. |
+| [`assets/hello-world-animation.gif`](assets/hello-world-animation.gif) | Animasi Hello World yang tampil di bagian atas README. |
 | [`LICENSE`](LICENSE) | Ketentuan penggunaan proyek di bawah lisensi MIT. |
 
 ## 🚀 Mulai
