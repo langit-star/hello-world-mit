@@ -53,6 +53,18 @@
       text-align: center;
       animation: arrive 650ms cubic-bezier(.2,.8,.2,1) both;
     }
+    main::before, main::after {
+      content: "✦";
+      position: absolute;
+      z-index: 0;
+      color: #9b89ff;
+      opacity: .8;
+      pointer-events: none;
+      animation: drift 4s ease-in-out infinite;
+    }
+    main::before { top: 18%; left: 9%; font-size: 19px; }
+    main::after { right: 10%; bottom: 23%; color: #62e6d2; font-size: 14px; animation-delay: -2s; }
+    main > * { position: relative; z-index: 1; }
     .spark {
       display: grid;
       width: 72px;
@@ -65,6 +77,7 @@
       box-shadow: 0 12px 32px rgb(112 103 255 / 30%);
       font-size: 35px;
       transform: rotate(-5deg);
+      animation: bob 3.2s ease-in-out infinite;
     }
     .eyebrow {
       margin: 0 0 14px;
@@ -86,6 +99,8 @@
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
+      background-size: 180% 100%;
+      animation: shimmer 5s ease-in-out infinite alternate;
     }
     .intro {
       max-width: 440px;
@@ -108,12 +123,16 @@
       font-size: .83rem;
       font-weight: 600;
     }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: #65dfc9; box-shadow: 0 0 12px #65dfc9; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #65dfc9; box-shadow: 0 0 12px #65dfc9; animation: pulse 1.8s ease-in-out infinite; }
     footer { margin-top: 28px; color: #88869e; font-size: .8rem; }
     a { color: #c2b5ff; text-underline-offset: 3px; }
     a:hover { color: #77e4d2; }
     a:focus-visible { outline: 2px solid #77e4d2; outline-offset: 4px; border-radius: 3px; }
     @keyframes arrive { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
+    @keyframes pulse { 0%, 100% { opacity: 1; box-shadow: 0 0 12px #65dfc9; } 50% { opacity: .55; box-shadow: 0 0 3px #65dfc9; } }
+    @keyframes drift { 0%, 100% { transform: translateY(0) rotate(0); opacity: .5; } 50% { transform: translateY(-9px) rotate(18deg); opacity: 1; } }
+    @keyframes shimmer { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
     @media (max-width: 480px) {
       body { padding: 20px 16px; }
       main { border-radius: 22px; }
