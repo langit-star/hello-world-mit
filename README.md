@@ -1,22 +1,57 @@
-# Hello World Project
+<div align="center">
 
-Proyek sederhana Hello World dalam **HTML** dan **Python** berlisensi **MIT**.
+# 👋 Hello, World!
 
-## Berkas Proyek
+**Sapaan kecil dari HTML dan Python — awal yang sederhana untuk proyek berikutnya.**
 
-- **`index.html`**: Halaman Hello World berbasis HTML dengan tampilan modern.
-- **`hello.py`**: Script Hello World dalam bahasa Python.
+![HTML](https://img.shields.io/badge/HTML-halaman_web-E76F00?style=for-the-badge&logo=html5&logoColor=white)
+![Python](https://img.shields.io/badge/Python-script-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![MIT](https://img.shields.io/badge/Lisensi-MIT-39A878?style=for-the-badge)
 
-## Cara Menjalankan
+</div>
 
-### HTML
-Cukup buka berkas `index.html` di peramban (browser) web Anda.
+---
 
-### Python
+## ✨ Tentang proyek
+
+Repositori ini berisi dua versi program **Hello World**: halaman web sederhana dan script Python. Cocok sebagai contoh awal untuk mencoba struktur HTML dan menjalankan program Python.
+
+## 📁 Isi repositori
+
+| Berkas | Kegunaan |
+| --- | --- |
+| [`index.html`](index.html) | Halaman web Hello World dengan tampilan modern dan responsif. |
+| [`hello.py`](hello.py) | Script Python yang mencetak `Hello, World!` ke terminal. |
+| [`LICENSE`](LICENSE) | Ketentuan penggunaan proyek di bawah lisensi MIT. |
+
+## 🚀 Mulai
+
+Pilih salah satu cara berikut:
+
+### Jalankan halaman web
+
+Buka `index.html` langsung di browser.
+
+### Jalankan script Python
+
 ```bash
 python3 hello.py
 ```
 
-## Lisensi
+Hasil di terminal:
 
-Proyek ini dilesensikan di bawah [MIT License](LICENSE).
+```text
+Hello, World!
+```
+
+## 📄 Lisensi
+
+Proyek ini tersedia di bawah [MIT License](LICENSE).
+
+---
+
+<div align="center">
+
+Dibuat dengan rasa ingin tahu 💜
+
+</div>
